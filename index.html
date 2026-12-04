@@ -12,23 +12,24 @@
   @font-face { font-family: "Roboto"; src: url("fonts/Roboto-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
   @font-face { font-family: "Roboto"; src: url("fonts/Roboto-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
-  /* Tokens aus dem Design-System René Sahm */
+  /* Tokens aus dem Design-System René Sahm (Stand 04.12.2026) */
   :root {
     color-scheme: light;
-    --navy: #1c2a3d; --navy-raised: #22364e; --petrol: #284657; --mittelblau: #3e6f8f;
-    --gruen: #6a8f7a; --gruen-dunkel: #4f6a5c; --gruen-hell: #dce6e4;
-    --hellblau: #d6e4f5; --kuehlweiss: #f5f7fa; --weiss: #ffffff; --amber: #f0a82c;
-    --salbei-hell: #aac4c0;
-    --ink: var(--navy); --ink-body: #2f3845; --ink-muted: #5c6470;
-    --on-dark: var(--kuehlweiss); --on-dark-muted: #d0d8e4;
-    --linie: #d0d4d8; --linie-zitat: #b4bec8; --linie-karte: #e2e4e6; --linie-dunkel: #506074; --focus: var(--mittelblau);
-    --radius-md: 8px; --radius-lg: 10px; --radius-btn: 15px; --radius-pill: 999px;
+    /* Markenfarben */
+    --navy: #142c3a; --petrol: #284657; --mittelblau: #3e6f8f; --hellblau: #d4e5f0;
+    --kuehlweiss: #f3f7fa; --highlight: #97cec1; --amber: #f0a82c;
+    /* Funktionsfarben */
+    --highlight-ink: #3f6359; --highlight-tint: #dcece7; --ink-muted: #516b7b; --on-dark-muted: #ccdae3;
+    --linie: #ccd5da; --linie-dunkel: #4a6271; --rot: #7a1c1e;
+    /* Verweise */
+    --ink: var(--navy); --on-dark: var(--kuehlweiss); --on-amber: var(--navy); --focus: var(--mittelblau);
+    --radius-md: 8px; --radius-lg: 10px; --radius-btn: 12px; --radius-card: 14px; --radius-pill: 999px;
     --font-heading: Alexandria, system-ui, sans-serif;
     --font-body: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { background: var(--kuehlweiss); color: var(--ink-body); font: 400 16px/24px var(--font-body); -webkit-font-smoothing: antialiased; }
+  body { background: var(--kuehlweiss); color: var(--ink); font: 400 16px/24px var(--font-body); -webkit-font-smoothing: antialiased; }
   button, input, textarea { font: inherit; }
   button { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -44,10 +45,10 @@
   .brand .role { display: block; font-family: var(--font-body); font-weight: 400; font-size: 13px; line-height: 1.4; color: var(--on-dark); }
   .topbar { background: var(--navy); border-bottom: 1px solid var(--linie-dunkel); }
   .topbar .wrap-wide { display: flex; align-items: center; height: 72px; }
-  .topbar :focus-visible, footer :focus-visible { outline-color: var(--amber); }
+  .topbar :focus-visible, footer :focus-visible { outline-color: var(--highlight); }
 
   /* Typo */
-  .eyebrow { font: 700 13px/16px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--gruen-dunkel); margin: 0 0 12px; }
+  .eyebrow { font: 700 13px/16px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--highlight-ink); margin: 0 0 12px; }
   .h-display { font-family: var(--font-heading); font-weight: 600; font-size: clamp(32px, 7vw, 48px); line-height: 1.08; color: var(--ink); margin: 0 0 18px; }
   .h-section { font-family: var(--font-heading); font-weight: 600; font-size: clamp(26px, 5vw, 34px); line-height: 1.15; color: var(--ink); margin: 0 0 12px; }
   .h-title { font-family: var(--font-heading); font-weight: 600; font-size: 21px; line-height: 1.25; color: var(--petrol); margin: 0; }
@@ -57,25 +58,26 @@
 
   /* Hero auf navy */
   .hero { position: relative; overflow: hidden; background: var(--navy); color: var(--on-dark); padding: 64px 0 56px; }
-  .hero::before { content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%; background: var(--navy-raised); top: -110px; right: -90px; }
+  .hero::before { content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%; background: var(--petrol); opacity: .6; top: -110px; right: -90px; }
   .hero .wrap { position: relative; }
-  .hero .eyebrow { color: var(--amber); }
+  .hero .eyebrow { color: var(--highlight); }
   .hero .h-display, .hero .h-section { color: var(--on-dark); }
   .hero .lead { color: var(--on-dark-muted); }
   .facts { list-style: none; margin: 22px 0 30px; padding: 20px 0 0; border-top: 1px solid var(--linie-dunkel); display: grid; gap: 8px; color: var(--on-dark-muted); font-size: 15px; }
   .facts li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
-  .facts svg { width: 18px; height: 18px; margin-top: 3px; fill: none; stroke: var(--amber); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .hero :focus-visible { outline-color: var(--amber); }
+  .facts svg { width: 18px; height: 18px; margin-top: 3px; fill: none; stroke: var(--highlight); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero :focus-visible { outline-color: var(--highlight); }
   .resume { margin: 14px 0 0; }
   .hero .btn-ghost { color: var(--on-dark-muted); font-size: 16px; }
   .hero .btn-ghost:hover { color: var(--on-dark); }
 
   /* Buttons */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: var(--radius-btn);
-    padding: 15px 22px; font: 600 19px/1.3 var(--font-heading); text-decoration: none; }
-  .btn-primary { background: var(--gruen); color: var(--weiss); }
-  .btn-primary:hover { background: var(--gruen-dunkel); }
-  .btn-primary[disabled] { background: var(--linie); color: var(--ink-muted); cursor: not-allowed; }
+    padding: 16px 32px; font: 700 16px/24px var(--font-heading); letter-spacing: .025em; text-transform: uppercase; text-decoration: none; }
+  .btn-primary { background: var(--amber); color: var(--on-amber); }
+  .btn-primary:hover { filter: brightness(.95); }
+  .btn-primary[disabled] { background: var(--linie); color: var(--ink-muted); cursor: not-allowed; filter: none; }
+  .btn-sub { margin: 12px 0 0; font-size: 15px; color: var(--ink-muted); }
   .btn-secondary { background: var(--navy); color: var(--on-dark); font-size: 16px; font-weight: 500; padding: 14px 20px; }
   .btn-secondary:hover { background: var(--petrol); }
   .btn-ghost { background: none; border: 0; color: var(--ink-muted); padding: 8px 0; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
@@ -83,7 +85,7 @@
   .btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   .section { padding: 40px 0 56px; }
-  .card { background: var(--weiss); border: 1px solid var(--linie-karte); border-radius: var(--radius-lg); padding: 28px; }
+  .card { background: var(--kuehlweiss); border: 1px solid var(--linie); border-radius: var(--radius-lg); padding: 28px; }
   .stack > * + * { margin-top: 16px; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 28px; }
 
@@ -91,18 +93,18 @@
   .wheel-card { padding: 20px 12px 12px; }
   .wheel { display: block; width: 100%; max-width: 600px; margin: 0 auto; user-select: none; -webkit-user-select: none; }
   .wheel.interactive { cursor: crosshair; touch-action: pan-y; }
-  .wheel .ring { fill: none; stroke: var(--linie-karte); stroke-width: 1; }
-  .wheel .ring.mid { stroke: var(--linie-zitat); }
-  .wheel .ring.outer { stroke: var(--linie-zitat); stroke-width: 1.5; }
-  .wheel .spoke { stroke: var(--linie-zitat); stroke-width: 1; }
+  .wheel .ring { fill: none; stroke: var(--linie); stroke-width: 1; }
+  .wheel .ring.mid { stroke: var(--linie); }
+  .wheel .ring.outer { stroke: var(--linie); stroke-width: 1.5; }
+  .wheel .spoke { stroke: var(--linie); stroke-width: 1; }
   .wheel .sector { fill: var(--hellblau); opacity: .45; }
   .wheel .bar { stroke: var(--mittelblau); stroke-width: 5; stroke-linecap: round; opacity: .35; }
   .wheel .area { fill: var(--mittelblau); fill-opacity: .18; stroke: var(--mittelblau); stroke-width: 2.5; stroke-linejoin: round; }
-  .wheel .dot { fill: var(--navy); stroke: var(--weiss); stroke-width: 2; }
+  .wheel .dot { fill: var(--navy); stroke: var(--kuehlweiss); stroke-width: 2; }
   .wheel .lbl { font: 600 15px var(--font-heading); fill: var(--ink); }
   .wheel .lbl .val { fill: var(--mittelblau); }
   .wheel .lbl .open { fill: var(--ink-muted); font-weight: 400; }
-  .wheel .lbl.focus { fill: var(--gruen-dunkel); }
+  .wheel .lbl.focus { fill: var(--highlight-ink); }
   .wheel .grp { font: 700 11.5px var(--font-body); letter-spacing: .1em; fill: var(--ink-muted); }
   .wheel .tick { font: 400 10px var(--font-body); fill: var(--ink-muted); }
   .wheel .hover-spoke { stroke: var(--mittelblau); stroke-width: 2; opacity: 0; }
@@ -113,13 +115,13 @@
   .date-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .date-row label { font: 700 13px/16px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); }
   input[type=date], input[type=email], textarea {
-    border: 1px solid var(--linie); border-radius: var(--radius-md); background: var(--weiss); color: var(--ink); padding: 10px 12px; }
+    border: 1px solid var(--linie); border-radius: var(--radius-md); background: var(--kuehlweiss); color: var(--ink); padding: 10px 12px; }
   input[type=date]:focus, input[type=email]:focus, textarea:focus { border-color: var(--mittelblau); outline: none; box-shadow: 0 0 0 2px var(--hellblau); }
 
   /* Reglerliste */
   .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
   .group h3 { margin: 0 0 6px; }
-  .row { display: grid; grid-template-columns: 1fr 34px; align-items: center; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--linie-karte); }
+  .row { display: grid; grid-template-columns: 1fr 34px; align-items: center; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--linie); }
   .row:first-of-type { border-top: 0; }
   .row label { font: 500 15px/1.3 var(--font-body); color: var(--ink); }
   .row output { font: 600 18px/1 var(--font-heading); color: var(--mittelblau); text-align: right; }
@@ -132,7 +134,7 @@
   .q-num { font: 600 15px/1 var(--font-heading); color: var(--mittelblau); margin: 0 0 8px; letter-spacing: .02em; }
   .q-title { font-family: var(--font-heading); font-weight: 500; font-size: clamp(20px, 4.4vw, 24px); line-height: 1.3; color: var(--ink); margin: 0 0 8px; }
   .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-top: 18px; }
-  .chip { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; background: var(--weiss); color: var(--ink);
+  .chip { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; background: var(--kuehlweiss); color: var(--ink);
     border: 1px solid var(--linie); border-radius: var(--radius-md); padding: 12px 14px; font-size: 15px; transition: border-color .15s, background .15s; }
   .chip:hover { border-color: var(--mittelblau); }
   .chip[aria-pressed=true] { border-color: var(--navy); background: var(--hellblau); }
@@ -140,7 +142,7 @@
   .chip[aria-pressed=true] .sc { color: var(--navy); }
   .chip[disabled] { opacity: .45; cursor: not-allowed; }
   .counter { margin-top: 12px; font-size: 14px; color: var(--ink-muted); }
-  .focus-card { border-left: 3px solid var(--gruen); }
+  .focus-card { border-left: 3px solid var(--highlight-ink); }
   .focus-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px; }
   .focus-head .score { font: 600 28px/1 var(--font-heading); color: var(--mittelblau); white-space: nowrap; }
   .focus-head .score small { font: 400 14px var(--font-body); color: var(--ink-muted); }
@@ -152,23 +154,20 @@
 
   /* Ergebnis */
   .result-list { display: grid; gap: 12px; }
-  .res { background: var(--weiss); border: 1px solid var(--linie-karte); border-radius: var(--radius-lg); padding: 22px 24px; display: grid; grid-template-columns: 72px 1fr; gap: 18px; }
+  .res { background: var(--kuehlweiss); border: 1px solid var(--linie); border-radius: var(--radius-lg); padding: 22px 24px; display: grid; grid-template-columns: 72px 1fr; gap: 18px; }
   .res .n { font: 600 34px/1 var(--font-heading); color: var(--mittelblau); }
   .res .n small { display: block; margin-top: 6px; font: 700 12px/16px var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
   .res dl { margin: 10px 0 0; }
-  .res dt { font: 700 12px/16px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--gruen-dunkel); margin-top: 12px; }
+  .res dt { font: 700 12px/16px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--highlight-ink); margin-top: 12px; }
   .res dd { margin: 4px 0 0; white-space: pre-wrap; }
   .empty { color: var(--ink-muted); font-style: italic; }
-  .insight { border-left: 3px solid var(--gruen); padding: 2px 0 2px 20px; margin: 28px 0 0; }
+  .insight { border-left: 3px solid var(--highlight-ink); padding: 2px 0 2px 20px; margin: 28px 0 0; }
   .insight p:last-child { margin: 0; white-space: pre-wrap; }
-  .callout { background: var(--gruen-hell); border-left: 4px solid var(--gruen); border-radius: var(--radius-lg); padding: 24px 28px; color: var(--ink); }
-  .mail-form { display: grid; gap: 14px; margin-top: 16px; }
-  .mail-form input[type=email] { width: 100%; max-width: 420px; }
-  .consent { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--ink-body); }
-  .consent input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--navy); }
-  .status { font-size: 15px; margin: 0; }
-  .status.err { color: #7a1c1e; }
-  .status.ok { color: var(--gruen-dunkel); font-weight: 500; }
+  .callout { background: var(--highlight-tint); border-left: 4px solid var(--highlight-ink); border-radius: var(--radius-lg); padding: 24px 28px; color: var(--ink); }
+  .status { font-size: 15px; margin: 12px 0 0; }
+  .status:empty { display: none; }
+  .status.err { color: var(--ink); font-weight: 500; }
+  .status.ok { color: var(--highlight-ink); font-weight: 500; }
 
   .cta { margin-top: 0; }
   .cta .note { color: var(--on-dark-muted); font-size: 15px; margin: 14px 0 0; }
@@ -184,56 +183,56 @@
 
   /* PDF-Report (wird nur beim Versand unsichtbar aufgebaut) */
   #reportStage { position: fixed; left: -12000px; top: 0; }
-  .rp-page { position: relative; width: 794px; height: 1123px; overflow: hidden; background: var(--kuehlweiss); color: var(--ink-body); font: 400 14px/1.5 var(--font-body); }
+  .rp-page { position: relative; width: 794px; height: 1123px; overflow: hidden; background: var(--kuehlweiss); color: var(--ink); font: 400 14px/1.5 var(--font-body); }
   .rp-body { position: absolute; left: 56px; right: 56px; top: 56px; bottom: 92px; }
   .rp-foot { position: absolute; left: 56px; right: 56px; bottom: 32px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--linie); padding-top: 14px;
     font: 400 11px/16px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); }
   .rp-foot img { width: 24px; height: 24px; display: block; }
-  .rp-eyebrow { font: 700 12px/16px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--gruen-dunkel); margin: 0 0 10px; }
+  .rp-eyebrow { font: 700 12px/16px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--highlight-ink); margin: 0 0 10px; }
   .rp-h { font: 600 40px/1.08 var(--font-heading); color: var(--ink); margin: 0 0 10px; }
   .rp-lead { font: 400 16px/1.5 var(--font-body); color: var(--petrol); margin: 0 0 22px; }
   .rp-cover { background: var(--navy); color: var(--on-dark); }
-  .rp-cover::before { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; background: var(--navy-raised); top: -170px; right: -170px; }
+  .rp-cover::before { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; background: var(--petrol); opacity: .6; top: -170px; right: -170px; }
   .rp-cover .rp-body { top: 72px; display: flex; flex-direction: column; }
   .rp-cover .rp-cover-list { margin-top: auto; }
   .rp-logo { display: flex; align-items: center; gap: 14px; position: relative; }
   .rp-logo img { width: 52px; height: 52px; border: 1px solid var(--on-dark-muted); display: block; }
   .rp-logo b { font: 700 18px/1.25 var(--font-heading); color: var(--on-dark); display: block; }
   .rp-logo span { font: 400 12px/1.4 var(--font-body); color: var(--on-dark-muted); }
-  .rp-cover .rp-eyebrow { color: var(--amber); margin-top: 220px; }
+  .rp-cover .rp-eyebrow { color: var(--highlight); margin-top: 220px; }
   .rp-display { font: 600 76px/1 var(--font-heading); color: var(--on-dark); margin: 0 0 18px; position: relative; }
   .rp-sub { font: 400 22px/1.35 var(--font-heading); color: var(--on-dark-muted); margin: 0; }
   .rp-cover-list { margin: 56px 0 0; padding: 22px 0 0; border-top: 1px solid var(--linie-dunkel); list-style: none; display: grid; gap: 14px; }
   .rp-cover-list li { display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; gap: 12px; }
-  .rp-cover-list .no { font: 600 18px/1 var(--font-heading); color: var(--amber); }
+  .rp-cover-list .no { font: 600 18px/1 var(--font-heading); color: var(--highlight); }
   .rp-cover-list .nm { font: 500 22px/1.2 var(--font-heading); color: var(--on-dark); }
-  .rp-cover-list .sc { font: 400 15px/1 var(--font-body); color: var(--salbei-hell); }
+  .rp-cover-list .sc { font: 400 15px/1 var(--font-body); color: var(--on-dark-muted); }
   .rp-cover .rp-foot { border-top-color: var(--linie-dunkel); color: var(--on-dark-muted); }
-  .rp-wheel { background: var(--weiss); border: 1px solid var(--linie-karte); border-radius: var(--radius-lg); padding: 8px; }
+  .rp-wheel { background: var(--kuehlweiss); border: 1px solid var(--linie); border-radius: var(--radius-lg); padding: 8px; }
   .rp-wheel svg { display: block; width: 100%; height: auto; }
   .rp-groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
-  .rp-groups h4 { font: 700 10.5px/14px var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--gruen-dunkel); margin: 0 0 6px; }
-  .rp-groups div div { display: flex; justify-content: space-between; border-top: 1px solid var(--linie-karte); padding: 5px 0; font-size: 13px; color: var(--ink); }
+  .rp-groups h4 { font: 700 10.5px/14px var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--highlight-ink); margin: 0 0 6px; }
+  .rp-groups div div { display: flex; justify-content: space-between; border-top: 1px solid var(--linie); padding: 5px 0; font-size: 13px; color: var(--ink); }
   .rp-groups div div b { font: 600 14px/1.2 var(--font-heading); color: var(--mittelblau); }
-  .rp-card { background: var(--weiss); border: 1px solid var(--linie-karte); border-left: 3px solid var(--gruen); border-radius: var(--radius-lg); padding: 20px 24px; margin: 0 0 14px; }
+  .rp-card { background: var(--kuehlweiss); border: 1px solid var(--linie); border-left: 3px solid var(--highlight-ink); border-radius: var(--radius-lg); padding: 20px 24px; margin: 0 0 14px; }
   .rp-card-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
   .rp-card-h h3 { font: 600 21px/1.25 var(--font-heading); color: var(--petrol); margin: 0; }
   .rp-card-h span { font: 600 22px/1 var(--font-heading); color: var(--mittelblau); }
-  .rp-card dt { font: 700 11px/16px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--gruen-dunkel); margin-top: 10px; }
-  .rp-card dd { margin: 3px 0 0; white-space: pre-wrap; color: var(--ink-body); }
-  .rp-insight { border-left: 3px solid var(--gruen); padding: 2px 0 2px 18px; margin: 8px 0 18px; }
+  .rp-card dt { font: 700 11px/16px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--highlight-ink); margin-top: 10px; }
+  .rp-card dd { margin: 3px 0 0; white-space: pre-wrap; color: var(--ink); }
+  .rp-insight { border-left: 3px solid var(--highlight-ink); padding: 2px 0 2px 18px; margin: 8px 0 18px; }
   .rp-insight p { margin: 0; white-space: pre-wrap; }
   .rp-close .rp-body { top: 72px; display: flex; flex-direction: column; }
-  .rp-close .rp-eyebrow { color: var(--amber); margin-top: 220px; }
+  .rp-close .rp-eyebrow { color: var(--highlight); margin-top: 220px; }
   .rp-close h2 { font: 600 48px/1.1 var(--font-heading); color: var(--on-dark); margin: 0 0 24px; position: relative; }
   .rp-close p { font: 400 17px/1.55 var(--font-body); color: var(--on-dark-muted); margin: 0 0 14px; max-width: 560px; }
-  .rp-close .rp-btn { display: inline-block; margin-top: 18px; background: var(--gruen); color: var(--weiss); border-radius: var(--radius-btn); padding: 15px 22px; font: 600 19px/1.3 var(--font-heading); text-decoration: none; }
-  .rp-close .rp-url { margin-top: 14px; font-size: 14px; color: var(--salbei-hell); }
+  .rp-close .rp-btn { display: inline-block; margin-top: 18px; background: var(--amber); color: var(--on-amber); border-radius: var(--radius-btn); padding: 16px 32px; font: 700 16px/24px var(--font-heading); letter-spacing: .025em; text-transform: uppercase; text-decoration: none; }
+  .rp-close .rp-url { margin-top: 14px; font-size: 14px; color: var(--on-dark-muted); }
   .rp-close .rp-logo { margin-top: auto; }
 
   @media print {
     .topbar, .no-print, .cta, footer { display: none !important; }
-    body { background: #fff; }
+    body { background: var(--kuehlweiss); }
     .section { padding: 12px 0; }
   }
 </style>
@@ -258,8 +257,8 @@
     <p class="lead">Das Bild, das daraus entsteht, ist eine Momentaufnahme. Kein Urteil. Danach wählst du drei Bereiche für die nächsten zwölf Monate und legst fest, was du heute schon tun kannst.</p>
     <ul class="facts">
       <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>12 Bereiche, danach 4 Reflexionsfragen. Etwa 15 Minuten.</span></li>
-      <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Dein Ergebnis kannst du dir am Ende per E-Mail schicken.</span></li>
-      <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Deine Angaben bleiben in deinem Browser, bis du sie selbst verschickst.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Dein Ergebnis bekommst du am Ende als PDF zum Herunterladen.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Deine Angaben bleiben in deinem Browser. Nichts wird gespeichert oder verschickt.</span></li>
     </ul>
     <button class="btn btn-primary" id="startBtn" type="button">Lebensrad starten
       <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -344,20 +343,14 @@
       </div>
     </div>
 
-    <div class="callout no-print" id="mailBox">
+    <div class="callout no-print" id="downloadBox">
       <p class="eyebrow">Ergebnis sichern</p>
-      <h3 class="h-title" style="color:var(--ink)">Schick dir dein Lebensrad per E-Mail</h3>
-      <p style="margin:8px 0 0">Dann hast du es in ein paar Wochen wieder vor dir. Und kannst vergleichen.</p>
-      <form class="mail-form" id="mailForm" novalidate>
-        <label class="sr-only" for="email">E-Mail-Adresse</label>
-        <input type="email" id="email" name="email" autocomplete="email" placeholder="deine@e-mail.de" required>
-        <label class="consent"><input type="checkbox" id="consent" required>
-          <span>Ich bin einverstanden, dass meine E-Mail-Adresse und meine Angaben verarbeitet werden, um mir mein Ergebnis zu schicken.</span></label>
-        <div><button class="btn btn-secondary" type="submit" id="mailBtn">
-          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          Ergebnis per E-Mail senden</button></div>
-        <p class="status" id="mailStatus" role="status" aria-live="polite"></p>
-      </form>
+      <h3 class="h-title" style="color:var(--ink)">Dein Lebensrad als PDF</h3>
+      <p style="margin:8px 0 18px">Vier Seiten: dein Rad, deine drei Fokusbereiche, deine ersten Schritte. Leg es dir in drei Monaten wieder hin. Und vergleiche.</p>
+      <button class="btn btn-primary" type="button" id="pdfBtn">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        PDF herunterladen</button>
+      <p class="status" id="pdfStatus" role="status" aria-live="polite"></p>
     </div>
 
     <div class="actions no-print">
@@ -377,7 +370,7 @@
     <a class="btn btn-primary" id="ctaBtn" href="https://www.renesahm.de/widget/bookings/standort-call" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
       Standortgespräch buchen</a>
-    <p class="note">Kein Druck, keine Verpflichtung.</p>
+    <p class="note">Kein Druck · keine Verpflichtung</p>
   </div>
 </section>
 </main>
@@ -399,18 +392,6 @@
 </footer>
 
 <script>
-/* ------------------------------------------------------------------
-   E-MAIL-VERSAND
-   Die Seite selbst verschickt keine E-Mails. Trag hier den Endpunkt
-   deines Versanddienstes ein (z. B. Brevo, Make, Zapier, n8n, eigenes
-   Backend). Die Seite schickt per POST ein JSON-Objekt dorthin; den
-   Aufbau beschreibt die README. Leer = Versand noch nicht angebunden.
-------------------------------------------------------------------- */
-const EMAIL_CONFIG = {
-  endpoint: "",          // z. B. "https://hook.eu1.make.com/xxxx"
-  headers: {}            // optionale Zusatz-Header
-};
-
 const AREAS = [
   { id: "familie",       name: "Familie",        group: "umfeld" },
   { id: "lebensfreude",  name: "Lebensfreude",   group: "geist" },
@@ -664,79 +645,23 @@ function buildResult() {
   $("resultSignal").innerHTML = state.signal.trim() ? esc(state.signal.trim()) : `<span class="empty">Noch offen.</span>`;
 }
 
-/* ---------- E-Mail ---------- */
-function buildPayload(email) {
-  const scores = AREAS.map(a => ({ id: a.id, bereich: a.name, oberbereich: GROUPS[a.group].name, wert: state.scores[a.id] }));
-  const fokus = state.focus.map(id => ({
-    id, bereich: area(id).name, wert: state.scores[id],
-    was_fehlt: (state.answers[id] && state.answers[id].missing || "").trim(),
-    erster_schritt: (state.answers[id] && state.answers[id].step || "").trim()
-  }));
-  const signal = state.signal.trim();
-  const lines = [
-    `Mein Lebensrad – ${dateLabel()}`, "",
-    "MEINE WERTE (0 = sehr unzufrieden, 10 = sehr zufrieden)",
-    ...GROUP_LIST.flatMap(g => [GROUPS[g].name.toUpperCase(), ...GROUPS[g].order.map(id => `  ${area(id).name}: ${state.scores[id]}`)]),
-    "", "MEINE DREI FOKUSBEREICHE FÜR DIE NÄCHSTEN 12 MONATE",
-    ...fokus.flatMap((f, i) => ["", `${i + 1}. ${f.bereich} (${f.wert}/10)`, `   Was fehlt für eine 10: ${f.was_fehlt || "–"}`, `   Erster Schritt, heute: ${f.erster_schritt || "–"}`]),
-    "", "WORAN ICH MERKE, DASS ICH AUF DEM RICHTIGEN WEG BIN", signal || "–"
-  ];
-  const svg = $("wheelResult").cloneNode(true);
-  svg.setAttribute("xmlns", NS); svg.setAttribute("width", "600"); svg.setAttribute("height", "564");
-  return {
-    email, einwilligung: true, datum: state.date, datum_text: dateLabel(),
-    werte: scores, fokus, signal,
-    text: lines.join("\n"),
-    html: buildHtmlMail(fokus, signal),
-    rad_svg: inlineSvgStyles(svg).outerHTML,
-    quelle: location.href
-  };
-}
-function buildHtmlMail(fokus, signal) {
-  const c = { navy: "#1c2a3d", petrol: "#284657", mb: "#3e6f8f", gd: "#4f6a5c", kw: "#f5f7fa", hb: "#d6e4f5", ink: "#2f3845", muted: "#5c6470", line: "#e2e4e6" };
-  const eb = (t) => `<p style="margin:24px 0 8px;font:700 12px/16px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${c.gd}">${t}</p>`;
-  const rows = GROUP_LIST.map(g => `<tr><td colspan="2" style="padding:12px 0 4px;font:700 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:${c.muted}">${GROUPS[g].name}</td></tr>` +
-    GROUPS[g].order.map(id => {
-      const v = state.scores[id];
-      return `<tr><td style="padding:4px 12px 4px 0;font:15px Arial,sans-serif;color:${c.navy};width:140px">${esc(area(id).name)}</td>
-        <td style="padding:4px 0"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>
-        <td style="width:${v * 10}%;background:${c.mb};height:8px;border-radius:4px;font-size:0">&nbsp;</td>
-        <td style="background:${c.hb};height:8px;font-size:0">&nbsp;</td>
-        <td style="width:36px;text-align:right;font:bold 15px Arial,sans-serif;color:${c.mb}">${v}</td></tr></table></td></tr>`;
-    }).join("")).join("");
-  const focusHtml = fokus.map((f, i) => `<div style="background:#fff;border:1px solid ${c.line};border-left:3px solid #6a8f7a;border-radius:10px;padding:18px 20px;margin:0 0 12px">
-      <p style="margin:0 0 10px;font:bold 18px Arial,sans-serif;color:${c.petrol}">${i + 1}. ${esc(f.bereich)} <span style="color:${c.mb}">${f.wert}/10</span></p>
-      <p style="margin:0 0 4px;font:bold 12px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:${c.gd}">Was fehlt für eine 10</p>
-      <p style="margin:0 0 12px;font:15px/1.5 Arial,sans-serif;color:${c.ink};white-space:pre-wrap">${esc(f.was_fehlt || "–")}</p>
-      <p style="margin:0 0 4px;font:bold 12px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:${c.gd}">Erster Schritt, heute</p>
-      <p style="margin:0;font:15px/1.5 Arial,sans-serif;color:${c.ink};white-space:pre-wrap">${esc(f.erster_schritt || "–")}</p></div>`).join("");
-  return `<div style="background:${c.kw};padding:24px 16px"><div style="max-width:600px;margin:0 auto">
-    <p style="margin:0 0 6px;font:700 12px/16px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${c.gd}">Mein Lebensrad</p>
-    <h1 style="margin:0 0 6px;font:bold 28px/1.15 Arial,sans-serif;color:${c.navy}">Momentaufnahme vom ${esc(dateLabel())}</h1>
-    ${eb("Meine Werte (0 = sehr unzufrieden, 10 = sehr zufrieden)")}
-    <table role="presentation" cellpadding="0" cellspacing="0" width="100%">${rows}</table>
-    ${eb("Meine drei Fokusbereiche für die nächsten 12 Monate")}${focusHtml}
-    ${eb("Woran ich merke, dass ich auf dem richtigen Weg bin")}
-    <p style="margin:0;font:15px/1.5 Arial,sans-serif;color:${c.ink};white-space:pre-wrap">${esc(signal || "–")}</p>
-    <p style="margin:32px 0 0;font:12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:${c.muted}">renesahm.de | © René Sahm</p>
-  </div></div>`;
-}
+/* ---------- Rad mit festen Farben (für das PDF) ---------- */
 function inlineSvgStyles(svg) {
-  // E-Mail-Programme kennen die Seiten-CSS nicht: Farben direkt an die Elemente schreiben.
+  // Für das PDF: Farben direkt an die Elemente schreiben, unabhängig von der Seiten-CSS.
   const map = {
-    ring: { fill: "none", stroke: "#e2e4e6" }, spoke: { stroke: "#b4bec8" }, sector: { fill: "#d6e4f5", "fill-opacity": ".45" },
+    ring: { fill: "none", stroke: "#ccd5da" }, spoke: { stroke: "#ccd5da" }, sector: { fill: "#d4e5f0", "fill-opacity": ".45" },
     bar: { stroke: "#3e6f8f", "stroke-width": "5", "stroke-linecap": "round", "stroke-opacity": ".35" },
     area: { fill: "#3e6f8f", "fill-opacity": ".18", stroke: "#3e6f8f", "stroke-width": "2.5" },
-    dot: { fill: "#1c2a3d", stroke: "#fff", "stroke-width": "2" },
-    lbl: { "font-family": "Alexandria, Arial, sans-serif", "font-size": "15", "font-weight": "bold", fill: "#1c2a3d" },
-    grp: { "font-family": "Arial, sans-serif", "font-size": "11.5", "font-weight": "bold", fill: "#5c6470" },
-    tick: { "font-family": "Arial, sans-serif", "font-size": "10", fill: "#5c6470" },
+    dot: { fill: "#142c3a", stroke: "#f3f7fa", "stroke-width": "2" },
+    lbl: { "font-family": "Alexandria, Arial, sans-serif", "font-size": "15", "font-weight": "bold", fill: "#142c3a" },
+    grp: { "font-family": "Arial, sans-serif", "font-size": "11.5", "font-weight": "bold", fill: "#516b7b" },
+    tick: { "font-family": "Arial, sans-serif", "font-size": "10", fill: "#516b7b" },
     val: { fill: "#3e6f8f" }
   };
   svg.querySelectorAll("[class]").forEach(n => {
     n.getAttribute("class").split(" ").forEach(k => { if (map[k]) for (const a in map[k]) n.setAttribute(a, map[k][a]); });
-    if (n.classList.contains("outer") || n.classList.contains("mid")) n.setAttribute("stroke", "#b4bec8");
-    if (n.classList.contains("focus")) n.setAttribute("fill", "#4f6a5c");
+    if (n.classList.contains("outer") || n.classList.contains("mid")) n.setAttribute("stroke", "#a9b8c1");
+    if (n.classList.contains("focus")) n.setAttribute("fill", "#3f6359");
     n.removeAttribute("class");
   });
   return svg;
@@ -779,7 +704,7 @@ function buildReportPages() {
   p2.innerHTML = `<div class="rp-body">
       <p class="rp-eyebrow">Wo du heute stehst</p>
       <h2 class="rp-h">Dein Lebensrad</h2>
-      <p class="rp-lead">0 = sehr unzufrieden · 10 = sehr zufrieden. Deine drei Fokusbereiche sind grün hervorgehoben.</p>
+      <p class="rp-lead">0 = sehr unzufrieden · 10 = sehr zufrieden. Deine drei Fokusbereiche sind farbig markiert.</p>
       <div class="rp-wheel"></div>
       <div class="rp-groups">${GROUP_LIST.map(g => `<div><h4>${GROUPS[g].name}</h4>${GROUPS[g].order.map(id => `<div><span>${esc(area(id).name)}</span><b>${state.scores[id]}</b></div>`).join("")}</div>`).join("")}</div>
     </div>`;
@@ -824,7 +749,7 @@ function buildReportPages() {
       <p>Zu wissen, was sich ändern müsste, ist der leichtere Teil. Dranbleiben, wenn der Alltag zurück ist, der schwierigere.</p>
       <p>Im Standortgespräch schauen wir gemeinsam auf dein Rad und darauf, was dich bisher davon abgehalten hat.</p>
       <div><a class="rp-btn" data-pdf-link="${link}" href="#">Standortgespräch buchen</a></div>
-      <p class="rp-url">${esc(link.replace(/^https?:\/\/(www\.)?/, ""))} · Kein Druck, keine Verpflichtung.</p>
+      <p class="rp-url">${esc(link.replace(/^https?:\/\/(www\.)?/, ""))} · Kein Druck · keine Verpflichtung</p>
       <div class="rp-logo"><img src="assets/rs-logo.png" alt=""><div><b>René Sahm</b><span>Sparringspartner für ambitionierte Führungskräfte im Konzern</span></div></div>
     </div>`;
   pages.forEach((pg, i) => pg.insertAdjacentHTML("beforeend", rpFooter(pg, `${i + 1} / ${pages.length}`)));
@@ -855,34 +780,15 @@ async function buildReportPdf() {
 }
 function pdfFileName() { return `Lebensrad-${state.date || "report"}.pdf`; }
 
-async function sendMail(e) {
-  e.preventDefault();
-  const status = $("mailStatus"), email = $("email").value.trim();
-  status.className = "status";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.className = "status err"; status.textContent = "Bitte prüf deine E-Mail-Adresse."; $("email").focus(); return; }
-  if (!$("consent").checked) { status.className = "status err"; status.textContent = "Bitte bestätige die Einwilligung, damit wir dir das Ergebnis schicken können."; return; }
-  if (!EMAIL_CONFIG.endpoint) {
-    console.info("Lebensrad: E-Mail-Endpunkt fehlt. Payload:", buildPayload(email));
-    status.className = "status err";
-    status.textContent = "Der E-Mail-Versand wird gerade eingerichtet. Versuch es bitte später noch einmal.";
-    return;
-  }
-  const btn = $("mailBtn"); btn.disabled = true; status.textContent = "Dein Report wird erstellt …";
+async function downloadPdf() {
+  const btn = $("pdfBtn"), status = $("pdfStatus");
+  btn.disabled = true; status.className = "status"; status.textContent = "Dein Report wird erstellt …";
   try {
-    const payload = buildPayload(email);
-    try {
-      const pdf = await buildReportPdf();
-      payload.pdf_dateiname = pdfFileName();
-      payload.pdf_base64 = pdf.output("datauristring").split(",")[1];
-    } catch (pdfErr) {
-      console.warn("Lebensrad: PDF konnte nicht erstellt werden.", pdfErr);
-      payload.pdf_dateiname = null; payload.pdf_base64 = null;
-    }
-    status.textContent = "Wird gesendet …";
-    const res = await fetch(EMAIL_CONFIG.endpoint, { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, EMAIL_CONFIG.headers), body: JSON.stringify(payload) });
-    if (!res.ok) throw new Error(res.status);
-    status.className = "status ok"; status.textContent = "Ist unterwegs. Schau in dein Postfach, notfalls auch in den Spam-Ordner.";
+    const pdf = await buildReportPdf();
+    pdf.save(pdfFileName());
+    status.textContent = "";
   } catch (err) {
+    console.warn("Lebensrad: PDF konnte nicht erstellt werden.", err);
     status.className = "status err"; status.textContent = "Das hat nicht geklappt. Versuch es bitte gleich noch einmal.";
   } finally { btn.disabled = false; }
 }
@@ -915,7 +821,7 @@ function resumeStep() {
 }
 const hasProgress = () => Object.keys(state.scores).length > 0;
 $("startBtn").addEventListener("click", () => {
-  if (hasProgress()) { state = blankState(); $("date").value = state.date; $("email").value = ""; $("consent").checked = false; $("mailStatus").textContent = ""; }
+  if (hasProgress()) { state = blankState(); $("date").value = state.date; $("pdfStatus").textContent = ""; }
   show("wheel");
 });
 $("resumeBtn").addEventListener("click", () => show(resumeStep()));
@@ -925,7 +831,7 @@ $("toResultBtn").addEventListener("click", () => { if (state.focus.length === 3)
 $("backToReflectBtn").addEventListener("click", () => show("reflect"));
 $("resetBtn").addEventListener("click", () => { if (confirm("Alle Werte zurücksetzen?")) { state.scores = {}; state.focus = []; save(); show("wheel"); } });
 $("restartBtn").addEventListener("click", () => { if (confirm("Neu beginnen? Deine bisherigen Angaben werden gelöscht.")) { state = blankState(); $("date").value = state.date; save(); show("intro"); } });
-$("mailForm").addEventListener("submit", sendMail);
+$("pdfBtn").addEventListener("click", downloadPdf);
 
 // Immer mit der Startseite beginnen; vorhandene Angaben lassen sich dort fortsetzen.
 const lastStep = state.step;
