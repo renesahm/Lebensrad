@@ -170,7 +170,7 @@
   .status.ok { color: var(--highlight-ink); font-weight: 500; }
 
   .cta { margin-top: 0; }
-  .cta .note { color: var(--on-dark-muted); font-size: 15px; margin: 14px 0 0; }
+  .cta .note { color: var(--on-dark-muted); font-size: 15px; line-height: 1.6; margin: 14px 0 0; }
 
   footer { background: var(--navy); color: var(--on-dark); border-top: 1px solid var(--linie-dunkel); }
   footer .foot-top { display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap; padding: 28px 0 24px; border-bottom: 1px solid var(--linie-dunkel); }
@@ -178,7 +178,8 @@
   footer nav a { color: var(--on-dark); text-decoration: none; font: 400 13px/1.4 var(--font-body); }
   footer nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
   footer .copy { margin: 0; padding: 24px 0 32px; text-align: center; font: 400 13px/1.4 var(--font-body); color: var(--on-dark-muted); }
-  @media (max-width: 480px) { .res .n small { display: inline; margin-left: 6px; } .res { grid-template-columns: 1fr; gap: 6px; padding: 18px; } .actions .btn { width: 100%; } }
+  @media (max-width: 480px) { .btn { padding: 16px 18px; gap: 8px; } .res .n small { display: inline; margin-left: 6px; } .res { grid-template-columns: 1fr; gap: 6px; padding: 18px; } .actions .btn { width: 100%; } }
+  @media (max-width: 360px) { .btn { font-size: 14px; letter-spacing: 0; padding: 14px 14px; } .callout { padding: 20px 18px; } }
 
 
   /* PDF-Report (wird nur beim Versand unsichtbar aufgebaut) */
@@ -370,7 +371,7 @@
     <a class="btn btn-primary" id="ctaBtn" href="https://www.renesahm.de/widget/bookings/standort-call" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
       Standortgespräch buchen</a>
-    <p class="note">Kein Druck · keine Verpflichtung</p>
+    <p class="note">Kein Pitch, keine Verpflichtung<br>Nur ein echtes Gespräch – ehrlich, direkt auf Augenhöhe</p>
   </div>
 </section>
 </main>
@@ -380,7 +381,7 @@
     <div class="foot-top">
       <a class="brand" href="https://www.renesahm.de">
         <img src="assets/rs-logo.png" alt="">
-        <span class="who">René Sahm<span class="role">Sparringspartner für ambitionierte Führungskräfte im Konzern</span></span>
+        <span class="who">René Sahm<span class="role">Sparringspartner und Mentor für ambitionierte Führungskräfte und Manager</span></span>
       </a>
       <nav aria-label="Rechtliches">
         <a href="https://www.renesahm.de/impressum" target="_blank" rel="noopener">Impressum</a>
