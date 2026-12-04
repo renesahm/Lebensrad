@@ -223,11 +223,11 @@
   .rp-insight { border-left: 3px solid var(--highlight-ink); padding: 2px 0 2px 18px; margin: 8px 0 18px; }
   .rp-insight p { margin: 0; white-space: pre-wrap; }
   .rp-close .rp-body { top: 72px; display: flex; flex-direction: column; }
-  .rp-close .rp-eyebrow { color: var(--highlight); margin-top: 220px; }
+  .rp-close .rp-eyebrow { font: 700 12px/16px var(--font-body); letter-spacing: .12em; color: var(--highlight); margin: 220px 0 10px; }
   .rp-close h2 { font: 600 48px/1.1 var(--font-heading); color: var(--on-dark); margin: 0 0 24px; position: relative; }
   .rp-close p { font: 400 17px/1.55 var(--font-body); color: var(--on-dark-muted); margin: 0 0 14px; max-width: 560px; }
   .rp-close .rp-btn { display: inline-block; margin-top: 18px; background: var(--amber); color: var(--on-amber); border-radius: var(--radius-btn); padding: 16px 32px; font: 700 16px/24px var(--font-heading); letter-spacing: .025em; text-transform: uppercase; text-decoration: none; }
-  .rp-close .rp-url { margin-top: 14px; font-size: 14px; color: var(--on-dark-muted); }
+  .rp-close .rp-url { margin-top: 14px; font-size: 15px; line-height: 1.6; color: var(--on-dark-muted); }
   .rp-close .rp-logo { margin-top: auto; }
 
   @media print {
@@ -692,7 +692,7 @@ function buildReportPages() {
   // Seite 1: Titel
   const p1 = newPage("rp-cover");
   p1.innerHTML = `<div class="rp-body">
-      <div class="rp-logo"><img src="assets/rs-logo.png" alt=""><div><b>René Sahm</b><span>Sparringspartner für ambitionierte Führungskräfte im Konzern</span></div></div>
+      <div class="rp-logo"><img src="assets/rs-logo.png" alt=""><div><b>René Sahm</b><span>Sparringspartner und Mentor für ambitionierte Führungskräfte und Manager</span></div></div>
       <p class="rp-eyebrow">Persönlicher Report</p>
       <h1 class="rp-display">Mein Lebensrad</h1>
       <p class="rp-sub">Momentaufnahme vom ${esc(dateLabel())}</p>
@@ -749,8 +749,8 @@ function buildReportPages() {
       <p>Zu wissen, was sich ändern müsste, ist der leichtere Teil. Dranbleiben, wenn der Alltag zurück ist, der schwierigere.</p>
       <p>Im Standortgespräch schauen wir gemeinsam auf dein Rad und darauf, was dich bisher davon abgehalten hat.</p>
       <div><a class="rp-btn" data-pdf-link="${link}" href="#">Standortgespräch buchen</a></div>
-      <p class="rp-url">${esc(link.replace(/^https?:\/\/(www\.)?/, ""))} · Kein Druck · keine Verpflichtung</p>
-      <div class="rp-logo"><img src="assets/rs-logo.png" alt=""><div><b>René Sahm</b><span>Sparringspartner für ambitionierte Führungskräfte im Konzern</span></div></div>
+      <p class="rp-url">Kein Pitch, keine Verpflichtung<br>Nur ein echtes Gespräch – ehrlich, direkt auf Augenhöhe</p>
+      <div class="rp-logo"><img src="assets/rs-logo.png" alt=""><div><b>René Sahm</b><span>Sparringspartner und Mentor für ambitionierte Führungskräfte und Manager</span></div></div>
     </div>`;
   pages.forEach((pg, i) => pg.insertAdjacentHTML("beforeend", rpFooter(pg, `${i + 1} / ${pages.length}`)));
   return { stage, pages };
