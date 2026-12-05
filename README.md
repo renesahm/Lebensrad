@@ -27,6 +27,10 @@ Die PDF-Seiten sind Bilder (aus dem HTML gerendert), der Text im PDF ist daher n
 
 Die Bibliotheken dafür liegen in `vendor/` (html2canvas 1.4.1, jsPDF 2.5.1, beide MIT-Lizenz). Sie werden erst beim Klick geladen und kommen vom eigenen Server, nicht von einem CDN.
 
+## Sichtbarkeit
+
+Die Seite ist öffentlich erreichbar, aber für Suchmaschinen gesperrt: `<meta name="robots" content="noindex, nofollow">` im `<head>`. Bewusst gibt es keine `robots.txt` mit `Disallow`, denn sonst könnten Suchmaschinen das `noindex` nicht lesen und würden die Adresse unter Umständen trotzdem listen. Die Adresse wird nur im Webinar und in Mails verteilt.
+
 ## Design
 
 Farben, Schriften und Abstände folgen dem Design-System „René Sahm“ (Stand 04.12.2026): sieben Markenfarben (`navy`, `petrol`, `mittelblau`, `hellblau`, `kuehlweiss`, `highlight`, `amber`) und sieben Funktionsfarben, als CSS-Variablen in `:root`. `amber` ist nur für CTA-Buttons (Label in `navy`, Versalien), Hervorhebungen auf dunklem Grund laufen über `highlight`, auf hellem über `highlight-ink`.
